@@ -103,7 +103,7 @@ You should see events streaming in timestamp order, with a taxi surge kicking in
 When you start writing your agents, just add libraries to the same venv:
 
 ```bash
-uv pip install langgraph openai anthropic fastapi  # or whatever your stack needs
+uv pip install langgraph openai fastapi  # or whatever your stack needs
 ```
 
 ---
