@@ -10,7 +10,7 @@ This repo ships you a **replay service** that streams historical NYC data as if 
 
 ## The Challenge
 
-Build an anomaly detection and explanation system around the NYC Pulse feed. There are three rough tiers. How far you push past the MVP is up to you.
+Build an anomaly detection and explanation system around the NYC Pulse feed. How far you push past the MVP is up to you.
 
 ### MVP (the floor)
 
