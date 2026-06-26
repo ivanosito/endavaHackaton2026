@@ -1,4 +1,4 @@
-# NYC Pulse
+# InSynch Hackathon Americas: NYC Pulse! 
 
 A hackathon about reading a city's rhythm in real time.
 
@@ -12,7 +12,7 @@ This repo ships you a **replay service** that streams historical NYC data as if 
 
 Build an anomaly detection and explanation system around the NYC Pulse feed. There are three rough tiers. How far you push past the MVP is up to you.
 
-### Tier 1 — MVP (the floor)
+### MVP (the floor)
 
 A working dashboard, no agents required. Prove you can handle the data.
 
@@ -22,30 +22,17 @@ A working dashboard, no agents required. Prove you can handle the data.
 - Render a live map of NYC with zones colored by deviation from normal
 - Show a feed of detected anomalies with timestamp, zone, and magnitude
 
-If this works end-to-end and looks good, you're in good shape.
-
-### Tier 2 — Multi-Agent (the target)
+### Multi-Agent (the target)
 
 Make the system *reason* about what it sees. An anomaly without explanation is just a number — agents turn it into a story.
 
-- At least 3 specialized agents with distinct roles (e.g. anomaly detector, transit correlator, news/event correlator, synthesizer)
-- Integrate at least 2 feeds beyond taxi data (MTA, weather, 311, events, news, anything you find)
-- Produce a human-readable "incident card" per anomaly: *what happened, where, when, likely cause, confidence*
+- Specialized agents with distinct roles (e.g. anomaly detector, transit correlator, news/event correlator, synthesizer)
+- Integrate multiple feeds beyond taxi data (MTA, weather, 311, events, news, anything you find)
+- Produce a human-readable "incident card" for the anomalies, for example: *what happened, where, when, likely cause, confidence*
 - Surface the agent reasoning on the dashboard — let viewers see *how* the system reached its conclusion
 - Handle disagreement: what happens when the weather agent says "rainstorm" and the events agent says "Knicks game ended"? Both can be true. Design for it.
 
-### Tier 3 — Creativity Bonus (the ceiling)
-
-This is where teams separate themselves. Pick one or invent your own:
-
-- **Predictive mode** — forecast anomalies 30–60 minutes out, not just detect them
-- **Counterfactual reasoning** — *"if the L train hadn't gone down, this surge wouldn't have happened"*
-- **Memory & learning** — recognize recurring patterns (every Knicks home game has this signature) and improve over time
-- **Natural language interface** — *"show me anomalies caused by weather last week"*
-- **Cross-modal evidence** — pull a relevant photo, tweet, or article to corroborate the explanation
-- **Economic impact estimation** — translate disruptions into rider/driver dollar impact
-- **Voice briefing** — a 30-second spoken city update generated from the day's incidents
-- **Bring your own data** — add a feed nobody else is using and make it pay off
+Participants are encouraged to be creative and explore ideas that make the experience more useful, engaging, or insightful. This could include new ways to visualize data, improve user interaction, surface patterns, or connect different sources of information in meaningful ways.
 
 ---
 
@@ -275,18 +262,7 @@ You can structure this however you want, but here's a pattern that works well:
               │
               ▼
        ┌──────────────────────────────────────┐
-       │  Agent orchestration                  │
-       │                                       │
-       │  ┌──────────┐  ┌──────────┐  ┌─────┐ │
-       │  │ Anomaly  │  │ Context  │  │ ... │ │
-       │  │ detector │  │ enricher │  │     │ │
-       │  └────┬─────┘  └────┬─────┘  └──┬──┘ │
-       │       └─────┬───────┴───────────┘    │
-       │             ▼                         │
-       │       ┌──────────────┐                │
-       │       │ Synthesizer  │  produces      │
-       │       │              │  incident card │
-       │       └──────────────┘                │
+       │  Agent orchestration                 │
        └──────────────┬───────────────────────┘
                       │
                       ▼
@@ -307,11 +283,11 @@ Things worth thinking about up front:
 
 Suggested weights — organizers will confirm the final rubric.
 
-- **Works end-to-end** (25%) — does it actually run on the data?
-- **Multi-agent design quality** (25%) — are agents genuinely specialized and collaborating, or is it a pipeline in a costume?
-- **Insight quality** (20%) — does the system find non-obvious things and explain them well?
-- **Dashboard & UX** (15%) — can a non-technical person understand what's happening?
-- **Creativity / extra mile** (15%) — the wow factor
+- **Works end-to-end** — does it actually run on the data?
+- **Multi-agent design quality** — are agents genuinely specialized and collaborating, or is it a pipeline in a costume?
+- **Insight quality** — does the system find non-obvious things and explain them well?
+- **Dashboard & UX** — can a non-technical person understand what's happening?
+- **Creativity / extra mile** — the wow factor
 
 ---
 
