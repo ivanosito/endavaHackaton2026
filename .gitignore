@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.DS_Store
+# uv lock is committed in real projects, but skip in this template
+# uv.lock
+*.parquet
+# keep example feed files
+!feeds/**/*.parquet

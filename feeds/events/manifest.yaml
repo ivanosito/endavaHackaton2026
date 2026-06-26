@@ -1,0 +1,8 @@
+name: events
+timestamp_field: starts_at
+timestamp_format: iso8601
+timezone: UTC
+location:
+  lat_field: lat
+  lon_field: lon
+description: Scheduled NYC events (concerts, games, etc.).

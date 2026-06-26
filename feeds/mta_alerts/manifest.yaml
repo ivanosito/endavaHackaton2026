@@ -1,0 +1,5 @@
+name: mta_alerts
+timestamp_field: issued_at
+timestamp_format: iso8601
+timezone: UTC
+description: MTA subway service alerts.

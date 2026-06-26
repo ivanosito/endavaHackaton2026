@@ -1,0 +1,5 @@
+name: weather
+timestamp_field: observed_at
+timestamp_format: iso8601
+timezone: UTC
+description: Hourly weather observations from LaGuardia.

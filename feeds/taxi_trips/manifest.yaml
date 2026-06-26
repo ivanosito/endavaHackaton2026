@@ -1,0 +1,8 @@
+name: taxi_trips
+timestamp_field: pickup_datetime
+timestamp_format: iso8601
+timezone: UTC
+location:
+  lat_field: pickup_lat
+  lon_field: pickup_lon
+description: Synthetic taxi pickups, with a Knicks-game surge at MSG ~20:00.

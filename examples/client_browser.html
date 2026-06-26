@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>NYC Pulse — Live Feed</title>
+  <style>
+    body { font-family: ui-monospace, monospace; margin: 24px; background: #0e0e10; color: #ddd; }
+    h1 { color: #fff; font-size: 16px; margin: 0 0 12px; }
+    .controls { margin-bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    button, input { background: #222; color: #ddd; border: 1px solid #444; padding: 4px 10px; font: inherit; }
+    #status { color: #888; margin-bottom: 12px; }
+    #feed { height: 80vh; overflow-y: auto; border: 1px solid #333; padding: 8px; }
+    .row { padding: 2px 0; border-bottom: 1px solid #1a1a1a; }
+    .ts { color: #888; }
+    .taxi { color: #f7c948; } .mta { color: #fb6a6a; }
+    .weather { color: #6bb6ff; } .events { color: #b48aff; }
+    .nyc311 { color: #5ee6a8; } .collisions { color: #ff9f6e; }
+  </style>
+</head>
+<body>
+  <h1>NYC Pulse — Live Feed</h1>
+  <div class="controls">
+    <input id="url" value="ws://localhost:8000/feed/all" size="40" />
+    <button onclick="connect()">Connect</button>
+    <button onclick="runControl('/control/pause', 'Paused')">Pause</button>
+    <button onclick="runControl('/control/resume', 'Resumed')">Resume</button>
+    <button onclick="setSpeed(60)">60x</button>
+    <button onclick="setSpeed(600)">600x</button>
+    <button onclick="setSpeed(3600)">3600x</button>
+  </div>
+  <div id="status">Disconnected</div>
+  <div id="feed"></div>
+
+  <script>
+    let ws;
+    const apiBase = 'http://localhost:8000';
+    const status = document.getElementById('status');
+
+    function locationSummary(ev) {
+      const lat = ev.pickup_lat || ev.latitude || ev.lat;
+      const lon = ev.pickup_lon || ev.longitude || ev.lon;
+      return lat && lon ? ` lat=${lat} lon=${lon}` : '';
+    }
+
+    function eventSummary(ev) {
+      if (ev._feed === 'taxi_trips') {
+        return `zone=${ev.pickup_zone || '?'} fare=$${ev.fare_amount || '?'}${locationSummary(ev)}`;
+      }
+      if (ev._feed === 'nyc_311') {
+        return `${ev.complaint_type || '311'}: ${ev.descriptor || 'No descriptor'} borough=${ev.borough || '?'}${locationSummary(ev)}`;
+      }
+      if (ev._feed === 'collisions') {
+        return `collision${locationSummary(ev)}`;
+      }
+      return ev.headline || ev.name || ev.conditions || JSON.stringify(ev);
+    }
+
+    function connect() {
+      if (ws) ws.close();
+      ws = new WebSocket(document.getElementById('url').value);
+      status.textContent = 'Connecting...';
+      ws.onopen = () => { status.textContent = 'Connected'; };
+      ws.onclose = () => { status.textContent = 'Disconnected'; };
+      ws.onerror = () => { status.textContent = 'WebSocket error'; };
+      ws.onmessage = (e) => {
+        const ev = JSON.parse(e.data);
+        const row = document.createElement('div');
+        row.className = 'row';
+        const cls = ev._feed === 'taxi_trips' ? 'taxi'
+                  : ev._feed === 'mta_alerts' ? 'mta'
+                  : ev._feed === 'weather' ? 'weather'
+                  : ev._feed === 'events' ? 'events'
+                  : ev._feed === 'nyc_311' ? 'nyc311'
+                  : ev._feed === 'collisions' ? 'collisions' : '';
+        const ts = document.createElement('span');
+        ts.className = 'ts';
+        ts.textContent = ev._ts;
+        const name = document.createElement('span');
+        name.className = cls;
+        name.textContent = ev._feed;
+        row.append(ts, ' ', name, ` ${eventSummary(ev)}`);
+        const feed = document.getElementById('feed');
+        feed.appendChild(row);
+        feed.scrollTop = feed.scrollHeight;
+      };
+    }
+    async function control(path, body) {
+      const response = await fetch(`${apiBase}${path}`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!response.ok) {
+        throw new Error(`${response.status} ${response.statusText}`);
+      }
+      return response.json();
+    }
+    async function runControl(path, label) {
+      try {
+        await control(path);
+        status.textContent = label;
+      } catch (err) {
+        status.textContent = `${label} failed: ${err.message}`;
+      }
+    }
+    async function setSpeed(speed) {
+      try {
+        await control('/control/speed', {speed});
+        status.textContent = `Connected - speed ${speed}x`;
+      } catch (err) {
+        status.textContent = `Speed change failed: ${err.message}`;
+      }
+    }
+    connect();
+  </script>
+</body>
+</html>

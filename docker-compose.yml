@@ -1,0 +1,14 @@
+services:
+  replay:
+    build: .
+    image: nyc-pulse-replay:latest
+    ports:
+      - "8000:8000"
+    environment:
+      SPEED: "60"
+      # START_TIME: "2024-11-12T18:00:00"  # optional, ISO 8601
+      AUTOSTART: "true"
+      CONTROL_API: "enabled"
+    volumes:
+      # Mount your local feeds dir to add new feeds without rebuilding the image.
+      - ./feeds:/app/feeds
